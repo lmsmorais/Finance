@@ -1,10 +1,6 @@
 package com.example.backend.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Expense {
@@ -18,15 +14,41 @@ public class Expense {
     private String month;
     @Column(name = "expense_year")
     private Integer year;
+    @Column(name = "expense_type")
+    private String type;
+    
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     public Expense() {}
-
     public Expense(Long id, String description, Double value, String month, Integer year) {
         this.id = id;
         this.description = description;
         this.value = value;
         this.month = month;
         this.year = year;
+        this.type = "gasto";
+    }
+
+    public Expense(Long id, String description, Double value, String month, Integer year, User user) {
+        this.id = id;
+        this.description = description;
+        this.value = value;
+        this.month = month;
+        this.year = year;
+        this.user = user;
+        this.type = "gasto";
+    }
+
+    public Expense(Long id, String description, Double value, String month, Integer year, String type, User user) {
+        this.id = id;
+        this.description = description;
+        this.value = value;
+        this.month = month;
+        this.year = year;
+        this.type = type;
+        this.user = user;
     }
 
     public Long getId() {
@@ -67,5 +89,21 @@ public class Expense {
 
     public void setYear(Integer year) {
         this.year = year;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }
